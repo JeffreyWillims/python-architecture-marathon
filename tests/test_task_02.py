@@ -16,7 +16,9 @@ def test_late_binding_bug_reproduced() -> None:
     callbacks = generate_callbacks_bad(3)
     results = [func() for func in callbacks]
 
-    assert results == ["Worker 2", "Worker 2", "Worker 2"], "Баг Late Binding не воспроизвелся!"
+    assert results == ["Worker 2", "Worker 2", "Worker 2"], (
+        "Баг Late Binding не воспроизвелся!"
+    )
 
     # 🔬 ИНТРОСПЕКЦИЯ ПАМЯТИ (Type Guarding для Mypy)
     closure = callbacks[0].__closure__
